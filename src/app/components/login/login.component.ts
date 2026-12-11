@@ -131,7 +131,8 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
 
   resetPassword(): void {
     if (this.resetEmail) {
-      this.authService.resetPassword(this.resetEmail).subscribe(
+      const lang = this.translate.currentLang || this.translate.defaultLang || 'es';
+      this.authService.resetPassword(this.resetEmail, lang).subscribe(
         (response) => {
           this.showSuccessToast('RESET_LINK_SENT');
           this.modalService.dismissAll();

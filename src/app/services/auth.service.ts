@@ -103,8 +103,12 @@ export class AuthService {
     );
   }
 
-  resetPassword(email: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/password/email`, { email });
+  resetPassword(email: string, lang: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/password/email`, { email, lang });
+  }
+
+  restablecerPassword(email: string, token: string, password: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/password/reset`, { email, token, password });
   }
 
   /* ========== MÉTODOS AUXILIARES ========== */

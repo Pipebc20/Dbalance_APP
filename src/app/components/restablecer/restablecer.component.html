@@ -1,0 +1,42 @@
+<div class="reset-page">
+  <div class="reset-card">
+    <h3 class="mb-3">{{ 'RESET_PASSWORD' | translate }}</h3>
+
+    <ng-container *ngIf="!enlaceInvalido; else invalido">
+      <p class="text-muted small mb-3">{{ 'RESET_NEW_PASSWORD_HINT' | translate }} <strong>{{ email }}</strong></p>
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+        <div class="mb-3">
+          <label class="form-label" for="np">{{ 'NEW_PASSWORD' | translate }}</label>
+          <div class="input-group">
+            <input id="np" class="form-control" formControlName="password"
+                   [type]="verPassword ? 'text' : 'password'" autocomplete="new-password" />
+            <button type="button" class="btn btn-outline-secondary" (click)="verPassword = !verPassword">
+              <i class="bi" [ngClass]="verPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+          </div>
+          <div class="text-danger small mt-1"
+               *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+            {{ 'PASSWORD_MIN_LENGTH' | translate }}
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="cp">{{ 'CONFIRM_PASSWORD' | translate }}</label>
+          <input id="cp" class="form-control" formControlName="confirmar"
+                 [type]="verPassword ? 'text' : 'password'" autocomplete="new-password" />
+          <div class="text-danger small mt-1"
+               *ngIf="form.get('confirmar')?.touched && form.hasError('noCoinciden')">
+            {{ 'PASSWORDS_DONT_MATCH' | translate }}
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100" [disabled]="cargando">
+          {{ 'RESET_SAVE' | translate }}
+        </button>
+      </form>
+    </ng-container>
+
+    <ng-template #invalido>
+      <p class="text-danger">{{ 'RESET_INVALID_LINK' | translate }}</p>
+      <button class="btn btn-primary w-100" (click)="irALogin()">{{ 'BACK_TO_LOGIN' | translate }}</button>
+    </ng-template>
+  </div>
+</div>

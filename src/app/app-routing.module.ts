@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { ExpenseListComponent } from './components/expense-list/expense-list.component';
 import { ExpenseFormComponent } from './components/expense-form/expense-form.component';
 import { LoginComponent } from './components/login/login.component';
+import { RestablecerComponent } from './components/restablecer/restablecer.component';
 import { RegistroComponent } from './components/registro/registro.component';
 import { RegistrarGastoComponent } from './registrar-gasto/registrar-gasto.component';
 import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dialog.component';
@@ -15,6 +16,7 @@ import { AuthGuard } from './guards/auth.guard';
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'registro', component: RegistroComponent },
+  { path: 'restablecer', component: RestablecerComponent },
   { path: 'inicio', component: HomeComponent, canActivate: [AuthGuard] },
   { path: 'ingresos', component: ListaIngresosComponent, canActivate: [AuthGuard] },
   { path: 'ingresos/nuevo', component: IngresoComponent, canActivate: [AuthGuard] },
